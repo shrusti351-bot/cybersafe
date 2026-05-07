@@ -1,0 +1,204 @@
+<!doctype html>
+<html class="h-full">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Report Fraud • CyberSafe Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: { extend: { colors: { primary: '#1E40AF', accent: '#10B981', warning: '#F59E0B', danger: '#EF4444' } } }
+      };
+    </script>
+    <link rel="stylesheet" href="./css/style.css" />
+    <script src="https://kit.fontawesome.com/6f0f83005f.js" crossorigin="anonymous"></script>
+  </head>
+  <body class="min-h-full bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-50">
+    <header class="sticky top-0 z-40 border-b border-slate-200/60 bg-white/75 backdrop-blur dark:border-slate-800/60 dark:bg-slate-950/70">
+      <nav class="mx-auto container-max px-4 py-3 flex items-center gap-3">
+        <a href="./index.html" class="flex items-center gap-2 font-bold tracking-tight">
+          <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-white"><i class="fa-solid fa-shield-halved"></i></span>
+          <span data-i18n="appName">CyberSafe Hub</span>
+        </a>
+        <div class="ml-4 hidden md:flex items-center gap-4 text-sm">
+          <a data-nav="index.html" href="./index.html" class="hover:text-primary" data-i18n="navHome">Home</a>
+          <a data-nav="learn.html" href="./learn.html" class="hover:text-primary" data-i18n="navLearn">Learn</a>
+          <a data-nav="scams.html" href="./scams.html" class="hover:text-primary" data-i18n="navScams">Scam Examples</a>
+          <a data-nav="report.html" href="./report.html" class="hover:text-primary" data-i18n="navReport">Report Fraud</a>
+          <a data-nav="dashboard.html" href="./dashboard.html" class="hover:text-primary" data-i18n="navDashboard">Dashboard</a>
+          <a id="navAdminLink" class="hidden hover:text-primary" href="./dashboard.html#admin" data-i18n="navAdmin">Admin</a>
+        </div>
+        <div class="ml-auto flex items-center gap-3">
+          <span id="navMeLabel" class="hidden text-xs text-slate-600 dark:text-slate-300"></span>
+          <select id="langSelect" class="text-sm rounded-xl border border-slate-200 bg-white px-3 py-2 dark:border-slate-800 dark:bg-slate-900">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+            <option value="kn">ಕನ್ನಡ</option>
+          </select>
+          <label class="flex items-center gap-2 text-sm">
+            <input id="themeToggle" type="checkbox" class="h-4 w-4 accent-primary" />
+            <span class="hidden sm:inline" data-i18n="darkMode">Dark mode</span>
+          </label>
+          <a id="navLogin" href="./login.html" class="rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white hover:opacity-95" data-i18n="login">Login</a>
+          <a id="navLogout" href="#" class="hidden rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-900" data-i18n="logout">Logout</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="mx-auto container-max px-4 py-10">
+      <div class="grid gap-6 lg:grid-cols-3">
+        <div class="lg:col-span-2 card p-6">
+          <h1 class="text-2xl font-bold">Report a Fraud / Scam</h1>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">No login required. You’ll receive a unique Report ID for tracking.</p>
+
+          <form id="reportForm" class="mt-6 grid gap-4 sm:grid-cols-2" enctype="multipart/form-data">
+            <label class="sm:col-span-2 flex items-center gap-2 text-sm">
+              <input id="isAnonymous" name="isAnonymous" type="checkbox" class="h-4 w-4 accent-primary" />
+              Anonymous reporting (hide name/email)
+            </label>
+
+            <div>
+              <div class="text-xs text-slate-500 dark:text-slate-300 mb-1">Name (optional)</div>
+              <input id="reporterName" name="reporterName" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-800 dark:bg-slate-900" />
+            </div>
+            <div>
+              <div class="text-xs text-slate-500 dark:text-slate-300 mb-1">Email (optional)</div>
+              <input id="reporterEmail" name="reporterEmail" type="email" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-800 dark:bg-slate-900" />
+            </div>
+
+            <div>
+              <div class="text-xs text-slate-500 dark:text-slate-300 mb-1">Fraud type</div>
+              <input name="fraudType" required class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-800 dark:bg-slate-900" placeholder="e.g. OTP fraud / UPI refund / Phishing" />
+            </div>
+            <div>
+              <div class="text-xs text-slate-500 dark:text-slate-300 mb-1">Platform</div>
+              <input name="platform" required class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-800 dark:bg-slate-900" placeholder="e.g. WhatsApp / Call / Email / Website" />
+            </div>
+
+            <div>
+              <div class="text-xs text-slate-500 dark:text-slate-300 mb-1">Incident date</div>
+              <input name="incidentDate" type="date" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-800 dark:bg-slate-900" />
+            </div>
+            <div>
+              <div class="text-xs text-slate-500 dark:text-slate-300 mb-1">Amount lost (optional)</div>
+              <input name="amountLost" type="number" min="0" step="0.01" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-800 dark:bg-slate-900" />
+            </div>
+
+            <div class="sm:col-span-2">
+              <div class="text-xs text-slate-500 dark:text-slate-300 mb-1">Suspect phone/email/URL (optional)</div>
+              <input name="suspectContact" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-800 dark:bg-slate-900" />
+            </div>
+
+            <div class="sm:col-span-2">
+              <div class="text-xs text-slate-500 dark:text-slate-300 mb-1">Description</div>
+              <textarea name="description" required rows="5" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-800 dark:bg-slate-900" placeholder="Explain what happened, what was asked, what you shared/clicked, etc."></textarea>
+            </div>
+
+            <div class="sm:col-span-2">
+              <div class="text-xs text-slate-500 dark:text-slate-300 mb-1">Screenshot (optional, image up to 5MB)</div>
+              <input name="screenshot" type="file" accept="image/*" class="w-full text-sm" />
+            </div>
+
+            <div class="sm:col-span-2 flex items-center justify-between gap-3 pt-2">
+              <button class="rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-white hover:opacity-95">
+                <i class="fa-solid fa-flag mr-2"></i>Submit report
+              </button>
+              <span id="submitHint" class="text-xs text-slate-500 dark:text-slate-300"></span>
+            </div>
+          </form>
+
+          <div id="reportResult" class="mt-6 hidden rounded-2xl border border-emerald-600/20 bg-emerald-600/10 p-4 text-sm">
+            <div class="font-semibold">Report submitted</div>
+            <div class="mt-1">Your Report ID: <span id="reportIdOut" class="font-mono font-semibold"></span></div>
+            <div class="mt-2 text-xs text-slate-700 dark:text-slate-200">Save this ID to track status later.</div>
+          </div>
+        </div>
+
+        <div class="card p-6 h-fit">
+          <h2 class="text-lg font-bold" data-i18n="reportTrack">Track your report</h2>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Enter your Report ID to see current status.</p>
+          <div class="mt-4 flex gap-2">
+            <input id="trackInput" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-800 dark:bg-slate-900" placeholder="CSH-XXXXXXX" />
+            <button id="trackBtn" class="rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white hover:opacity-95">Check</button>
+          </div>
+          <div id="trackOut" class="mt-4 text-sm"></div>
+        </div>
+      </div>
+    </main>
+
+    <script src="./js/i18n/translations.js"></script>
+    <script src="./js/i18n.js"></script>
+    <script src="./js/api.js"></script>
+    <script src="./js/main.js"></script>
+    <script src="./js/page.js"></script>
+    <script src="./js/auth.js"></script>
+
+    <script>
+      const reportForm = document.getElementById('reportForm');
+      const isAnonymous = document.getElementById('isAnonymous');
+      const reporterName = document.getElementById('reporterName');
+      const reporterEmail = document.getElementById('reporterEmail');
+      const reportResult = document.getElementById('reportResult');
+      const reportIdOut = document.getElementById('reportIdOut');
+      const submitHint = document.getElementById('submitHint');
+
+      function toggleAnon() {
+        const anon = isAnonymous.checked;
+        reporterName.disabled = anon;
+        reporterEmail.disabled = anon;
+        reporterName.value = anon ? '' : reporterName.value;
+        reporterEmail.value = anon ? '' : reporterEmail.value;
+      }
+      isAnonymous.addEventListener('change', toggleAnon);
+      toggleAnon();
+
+      reportForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        submitHint.textContent = 'Submitting…';
+        reportResult.classList.add('hidden');
+        try {
+          const fd = new FormData(reportForm);
+          fd.set('isAnonymous', String(isAnonymous.checked));
+          const { report } = await API.createReport(fd);
+          reportIdOut.textContent = report.reportId;
+          reportResult.classList.remove('hidden');
+          window.CSH_UI.toast('Report submitted', 'success');
+          reportForm.reset();
+          isAnonymous.checked = false;
+          toggleAnon();
+          document.getElementById('trackInput').value = report.reportId;
+        } catch (err) {
+          window.CSH_UI.toast(err.message || 'Failed to submit report', 'danger');
+        } finally {
+          submitHint.textContent = '';
+        }
+      });
+
+      const trackInput = document.getElementById('trackInput');
+      const trackBtn = document.getElementById('trackBtn');
+      const trackOut = document.getElementById('trackOut');
+
+      function esc(s) { return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[c])); }
+
+      trackBtn.addEventListener('click', async () => {
+        trackOut.innerHTML = '<div class="skeleton h-4 w-3/4"></div>';
+        try {
+          const id = (trackInput.value || '').trim();
+          const { report } = await API.getReportById(id);
+          trackOut.innerHTML = `
+            <div class="rounded-2xl border border-slate-200/60 dark:border-slate-800/60 p-4">
+              <div class="text-xs text-slate-500 dark:text-slate-300">Report</div>
+              <div class="font-mono font-semibold">${esc(report.reportId)}</div>
+              <div class="mt-2 text-sm">Status: <span class="font-semibold">${esc(report.status)}</span></div>
+              <div class="mt-1 text-xs text-slate-500 dark:text-slate-300">Created: ${new Date(report.createdAt).toLocaleString()}</div>
+            </div>
+          `;
+        } catch (err) {
+          trackOut.innerHTML = `<div class="text-sm text-red-600">${esc(err.message || 'Not found')}</div>`;
+        }
+      });
+    </script>
+  </body>
+</html>
+

@@ -1,0 +1,259 @@
+<!doctype html>
+<html class="h-full">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Scam Examples • CyberSafe Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: { colors: { primary: '#1E40AF', accent: '#10B981', warning: '#F59E0B', danger: '#EF4444' } }
+        }
+      };
+    </script>
+    <link rel="stylesheet" href="./css/style.css" />
+    <script src="https://kit.fontawesome.com/6f0f83005f.js" crossorigin="anonymous"></script>
+  </head>
+  <body class="min-h-full bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-50">
+    <header class="sticky top-0 z-40 border-b border-slate-200/60 bg-white/75 backdrop-blur dark:border-slate-800/60 dark:bg-slate-950/70">
+      <nav class="mx-auto container-max px-4 py-3 flex items-center gap-3">
+        <a href="./index.html" class="flex items-center gap-2 font-bold tracking-tight">
+          <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-white"><i class="fa-solid fa-shield-halved"></i></span>
+          <span data-i18n="appName">CyberSafe Hub</span>
+        </a>
+        <div class="ml-4 hidden md:flex items-center gap-4 text-sm">
+          <a data-nav="index.html" href="./index.html" class="hover:text-primary" data-i18n="navHome">Home</a>
+          <a data-nav="learn.html" href="./learn.html" class="hover:text-primary" data-i18n="navLearn">Learn</a>
+          <a data-nav="scams.html" href="./scams.html" class="hover:text-primary" data-i18n="navScams">Scam Examples</a>
+          <a data-nav="report.html" href="./report.html" class="hover:text-primary" data-i18n="navReport">Report Fraud</a>
+          <a data-nav="dashboard.html" href="./dashboard.html" class="hover:text-primary" data-i18n="navDashboard">Dashboard</a>
+          <a id="navAdminLink" class="hidden hover:text-primary" href="./dashboard.html#admin" data-i18n="navAdmin">Admin</a>
+        </div>
+        <div class="ml-auto flex items-center gap-3">
+          <span id="navMeLabel" class="hidden text-xs text-slate-600 dark:text-slate-300"></span>
+          <select id="langSelect" class="text-sm rounded-xl border border-slate-200 bg-white px-3 py-2 dark:border-slate-800 dark:bg-slate-900">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+            <option value="kn">ಕನ್ನಡ</option>
+          </select>
+          <label class="flex items-center gap-2 text-sm">
+            <input id="themeToggle" type="checkbox" class="h-4 w-4 accent-primary" />
+            <span class="hidden sm:inline" data-i18n="darkMode">Dark mode</span>
+          </label>
+          <a id="navLogin" href="./login.html" class="rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white hover:opacity-95" data-i18n="login">Login</a>
+          <a id="navLogout" href="#" class="hidden rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-900" data-i18n="logout">Logout</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="mx-auto container-max px-4 py-10">
+      <div class="grid gap-6 lg:grid-cols-3">
+        <div class="lg:col-span-2">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h1 class="text-2xl font-bold">Scam Examples Database</h1>
+              <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Search and filter real-world scam scenarios.</p>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <div class="relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-slate-400"></i>
+                <input id="searchInput" class="pl-9 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-800 dark:bg-slate-900" placeholder="Search title/text" />
+              </div>
+              <button id="refreshBtn" class="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-900">
+                <i class="fa-solid fa-rotate mr-2"></i>Refresh
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-5 flex flex-wrap gap-3">
+            <select id="typeFilter" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-800 dark:bg-slate-900">
+              <option value="">All types</option>
+              <option value="lottery">Lottery</option>
+              <option value="phishing">Phishing</option>
+              <option value="otp-fraud">OTP fraud</option>
+              <option value="job-scam">Job scam</option>
+              <option value="romance-scam">Romance</option>
+              <option value="investment-scam">Investment</option>
+              <option value="impersonation">Impersonation</option>
+            </select>
+            <select id="platformFilter" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-800 dark:bg-slate-900">
+              <option value="">All platforms</option>
+              <option value="whatsapp">WhatsApp</option>
+              <option value="email">Email</option>
+              <option value="sms">SMS</option>
+              <option value="phone-call">Phone call</option>
+              <option value="website">Website</option>
+              <option value="social-media">Social media</option>
+            </select>
+          </div>
+
+          <div id="featuredCard" class="mt-6 card p-5"></div>
+
+          <div id="scamsList" class="mt-6 grid gap-4"></div>
+        </div>
+
+        <div class="card p-5 h-fit">
+          <h2 class="font-bold text-lg">Suggest a scam example</h2>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Your suggestion will be pending admin approval.</p>
+          <form id="suggestForm" class="mt-4 space-y-3">
+            <input name="title" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-800 dark:bg-slate-900" placeholder="Title" required />
+            <select name="type" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-800 dark:bg-slate-900" required>
+              <option value="" disabled selected>Type</option>
+              <option value="lottery">Lottery</option>
+              <option value="phishing">Phishing</option>
+              <option value="otp-fraud">OTP fraud</option>
+              <option value="job-scam">Job scam</option>
+              <option value="romance-scam">Romance</option>
+              <option value="investment-scam">Investment</option>
+              <option value="impersonation">Impersonation</option>
+            </select>
+            <select name="platform" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-800 dark:bg-slate-900" required>
+              <option value="" disabled selected>Platform</option>
+              <option value="whatsapp">WhatsApp</option>
+              <option value="email">Email</option>
+              <option value="sms">SMS</option>
+              <option value="phone-call">Phone call</option>
+              <option value="website">Website</option>
+              <option value="social-media">Social media</option>
+            </select>
+            <textarea name="exampleText" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-800 dark:bg-slate-900" placeholder="Example message / description" rows="4" required></textarea>
+            <input name="redFlags" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-800 dark:bg-slate-900" placeholder="Red flags (comma-separated)" />
+            <input name="howToIdentify" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-800 dark:bg-slate-900" placeholder="How to identify (comma-separated)" />
+            <input name="whatToDo" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-800 dark:bg-slate-900" placeholder="What to do (comma-separated)" />
+            <button class="w-full rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-white hover:opacity-95">
+              <i class="fa-solid fa-paper-plane mr-2"></i>Submit suggestion
+            </button>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <script src="./js/i18n/translations.js"></script>
+    <script src="./js/i18n.js"></script>
+    <script src="./js/api.js"></script>
+    <script src="./js/main.js"></script>
+    <script src="./js/page.js"></script>
+    <script src="./js/auth.js"></script>
+
+    <script>
+      const scamsList = document.getElementById('scamsList');
+      const featuredCard = document.getElementById('featuredCard');
+      const typeFilter = document.getElementById('typeFilter');
+      const platformFilter = document.getElementById('platformFilter');
+      const searchInput = document.getElementById('searchInput');
+      const refreshBtn = document.getElementById('refreshBtn');
+      const suggestForm = document.getElementById('suggestForm');
+
+      function escapeHtml(s) {
+        return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[c]));
+      }
+
+      function renderFeatured(scam) {
+        if (!scam) {
+          featuredCard.innerHTML = '<div class="text-sm text-slate-600 dark:text-slate-300">No featured scam yet.</div>';
+          return;
+        }
+        featuredCard.innerHTML = `
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <div class="text-xs text-slate-500 dark:text-slate-300" data-i18n="sectionFeatured">Scam of the Week</div>
+              <div class="mt-1 text-lg font-bold">${escapeHtml(scam.title)}</div>
+              <div class="mt-2 text-xs text-slate-500 dark:text-slate-300">Type: ${escapeHtml(scam.type)} • Platform: ${escapeHtml(scam.platform)}</div>
+            </div>
+            <span class="rounded-full bg-amber-500/10 text-amber-800 dark:text-amber-200 border border-amber-500/20 px-2 py-1 text-xs">
+              Featured
+            </span>
+          </div>
+          <div class="mt-4 text-sm text-slate-700 dark:text-slate-200">${escapeHtml(scam.exampleText)}</div>
+        `;
+        window.CSH_I18N.applyTranslations(featuredCard);
+      }
+
+      function renderScam(s) {
+        const rf = (s.redFlags || []).slice(0, 4).map((x) => `<li>${escapeHtml(x)}</li>`).join('');
+        return `
+          <div class="card p-5">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="font-semibold">${escapeHtml(s.title)}</div>
+                <div class="mt-1 text-xs text-slate-500 dark:text-slate-300">Type: ${escapeHtml(s.type)} • Platform: ${escapeHtml(s.platform)}</div>
+              </div>
+            </div>
+            <div class="mt-3 text-sm text-slate-700 dark:text-slate-200 whitespace-pre-wrap">${escapeHtml(s.exampleText)}</div>
+            <div class="mt-4">
+              <div class="text-sm font-semibold">Red flags</div>
+              <ul class="mt-2 text-sm text-slate-700 dark:text-slate-200 list-disc ml-5">${rf || '<li>—</li>'}</ul>
+            </div>
+          </div>
+        `;
+      }
+
+      function setSkeleton() {
+        scamsList.innerHTML = Array.from({ length: 6 }).map(() => `<div class="card p-5"><div class="skeleton h-5 w-2/3"></div><div class="skeleton h-4 w-full mt-3"></div><div class="skeleton h-4 w-5/6 mt-2"></div></div>`).join('');
+        featuredCard.innerHTML = `<div class="skeleton h-5 w-1/2"></div><div class="skeleton h-4 w-full mt-3"></div><div class="skeleton h-4 w-5/6 mt-2"></div>`;
+      }
+
+      async function loadScams() {
+        setSkeleton();
+        const lang = window.CSH_I18N.getLang();
+        const qs = new URLSearchParams();
+        if (typeFilter.value) qs.set('type', typeFilter.value);
+        if (platformFilter.value) qs.set('platform', platformFilter.value);
+        qs.set('lang', lang);
+
+        try {
+          const [{ scams }, { scam: featured }] = await Promise.all([
+            API.listScams(`?${qs.toString()}`),
+            API.featuredScam(`?lang=${encodeURIComponent(lang)}`)
+          ]);
+
+          const text = (searchInput.value || '').toLowerCase().trim();
+          const filtered = (scams || []).filter((s) => {
+            if (!text) return true;
+            return (s.title || '').toLowerCase().includes(text) || (s.exampleText || '').toLowerCase().includes(text);
+          });
+
+          renderFeatured(featured);
+          scamsList.innerHTML = filtered.map(renderScam).join('') || '<div class="text-sm text-slate-600 dark:text-slate-300">No scams found.</div>';
+        } catch (err) {
+          window.CSH_UI.toast(err.message || 'Failed to load scams', 'danger');
+          scamsList.innerHTML = '<div class="text-sm text-slate-600 dark:text-slate-300">Failed to load scams.</div>';
+          featuredCard.innerHTML = '<div class="text-sm text-slate-600 dark:text-slate-300">Failed to load featured scam.</div>';
+        }
+      }
+
+      suggestForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const lang = window.CSH_I18N.getLang();
+        const fd = new FormData(suggestForm);
+        const payload = {
+          title: fd.get('title'),
+          type: fd.get('type'),
+          platform: fd.get('platform'),
+          exampleText: fd.get('exampleText'),
+          redFlags: (fd.get('redFlags') || '').split(',').map((s) => s.trim()).filter(Boolean),
+          howToIdentify: (fd.get('howToIdentify') || '').split(',').map((s) => s.trim()).filter(Boolean),
+          whatToDo: (fd.get('whatToDo') || '').split(',').map((s) => s.trim()).filter(Boolean),
+          language: lang
+        };
+        try {
+          await API.suggestScam(payload);
+          window.CSH_UI.toast('Suggestion submitted (pending approval)', 'success');
+          suggestForm.reset();
+        } catch (err) {
+          window.CSH_UI.toast(err.message || 'Failed to submit suggestion', 'danger');
+        }
+      });
+
+      typeFilter.addEventListener('change', loadScams);
+      platformFilter.addEventListener('change', loadScams);
+      searchInput.addEventListener('input', () => loadScams());
+      refreshBtn.addEventListener('click', loadScams);
+      document.addEventListener('csh:lang-changed', loadScams);
+      document.addEventListener('DOMContentLoaded', loadScams);
+    </script>
+  </body>
+</html>
+

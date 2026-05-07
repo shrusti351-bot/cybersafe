@@ -1,0 +1,226 @@
+<!doctype html>
+<html class="h-full">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CyberSafe Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              primary: '#1E40AF',
+              accent: '#10B981',
+              warning: '#F59E0B',
+              danger: '#EF4444'
+            }
+          }
+        }
+      };
+    </script>
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>
+      body { font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    </style>
+    <script src="https://kit.fontawesome.com/6f0f83005f.js" crossorigin="anonymous"></script>
+  </head>
+  <body class="min-h-full bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-50">
+    <header class="sticky top-0 z-40 border-b border-slate-200/60 bg-white/75 backdrop-blur dark:border-slate-800/60 dark:bg-slate-950/70">
+      <nav class="mx-auto container-max px-4 py-3 flex items-center gap-3">
+        <a href="./index.html" class="flex items-center gap-2 font-bold tracking-tight">
+          <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-white"><i class="fa-solid fa-shield-halved"></i></span>
+          <span data-i18n="appName">CyberSafe Hub</span>
+        </a>
+        <div class="ml-4 hidden md:flex items-center gap-4 text-sm">
+          <a data-nav="index.html" href="./index.html" class="hover:text-primary" data-i18n="navHome">Home</a>
+          <a data-nav="learn.html" href="./learn.html" class="hover:text-primary" data-i18n="navLearn">Learn</a>
+          <a data-nav="scams.html" href="./scams.html" class="hover:text-primary" data-i18n="navScams">Scam Examples</a>
+          <a data-nav="report.html" href="./report.html" class="hover:text-primary" data-i18n="navReport">Report Fraud</a>
+          <a data-nav="dashboard.html" href="./dashboard.html" class="hover:text-primary" data-i18n="navDashboard">Dashboard</a>
+          <a id="navAdminLink" class="hidden hover:text-primary" href="./dashboard.html#admin" data-i18n="navAdmin">Admin</a>
+        </div>
+        <div class="ml-auto flex items-center gap-3">
+          <span id="navMeLabel" class="hidden text-xs text-slate-600 dark:text-slate-300"></span>
+          <select id="langSelect" class="text-sm rounded-xl border border-slate-200 bg-white px-3 py-2 dark:border-slate-800 dark:bg-slate-900">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+            <option value="kn">ಕನ್ನಡ</option>
+          </select>
+          <label class="flex items-center gap-2 text-sm">
+            <input id="themeToggle" type="checkbox" class="h-4 w-4 accent-primary" />
+            <span class="hidden sm:inline" data-i18n="darkMode">Dark mode</span>
+          </label>
+          <a id="navLogin" href="./login.html" class="rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white hover:opacity-95" data-i18n="login">Login</a>
+          <a id="navLogout" href="#" class="hidden rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-900" data-i18n="logout">Logout</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="mx-auto container-max px-4 py-10">
+      <section class="grid gap-8 lg:grid-cols-2 items-center">
+        <div>
+          <h1 class="text-3xl md:text-4xl font-bold leading-tight" data-i18n="heroTitle">
+            Stay safer online — learn, spot scams, and report fraud.
+          </h1>
+          <p class="mt-3 text-slate-600 dark:text-slate-300" data-i18n="heroSubtitle">
+            A practical cyber safety platform with curated lessons, real-world scam examples, and reporting tools.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="./learn.html" class="rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-white hover:opacity-95">
+              <i class="fa-solid fa-graduation-cap mr-2"></i><span data-i18n="ctaLearn">Start learning</span>
+            </a>
+            <a href="./report.html" class="rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800">
+              <i class="fa-solid fa-flag mr-2 text-danger"></i><span data-i18n="ctaReport">Report a scam</span>
+            </a>
+          </div>
+          <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="card p-4">
+              <div class="text-xs text-slate-500 dark:text-slate-300">Reports filed</div>
+              <div id="statReports" class="mt-1 text-2xl font-bold">—</div>
+            </div>
+            <div class="card p-4">
+              <div class="text-xs text-slate-500 dark:text-slate-300">Pending suggestions</div>
+              <div id="statPending" class="mt-1 text-2xl font-bold">—</div>
+            </div>
+            <div class="card p-4">
+              <div class="text-xs text-slate-500 dark:text-slate-300">Top fraud type</div>
+              <div id="statTrending" class="mt-1 text-lg font-semibold">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card p-5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-bold" data-i18n="sectionFeatured">Scam of the Week</h2>
+            <a href="./scams.html" class="text-sm text-primary hover:underline">Browse</a>
+          </div>
+          <div id="featuredWrap" class="mt-4">
+            <div class="skeleton h-5 w-2/3"></div>
+            <div class="skeleton h-4 w-full mt-3"></div>
+            <div class="skeleton h-4 w-5/6 mt-2"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="mt-10 grid gap-6 lg:grid-cols-2">
+        <div class="card p-5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-bold" data-i18n="sectionTip">Daily safety tip</h2>
+            <a href="./dashboard.html" class="text-sm text-primary hover:underline">View dashboard</a>
+          </div>
+          <div id="tipWrap" class="mt-4">
+            <div class="skeleton h-4 w-full"></div>
+            <div class="skeleton h-4 w-5/6 mt-2"></div>
+          </div>
+        </div>
+
+        <div class="card p-5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-bold">Recent alerts</h2>
+            <span class="text-xs text-slate-500 dark:text-slate-300">Admin-managed</span>
+          </div>
+          <div id="alertsWrap" class="mt-4 space-y-3">
+            <div class="skeleton h-14 w-full"></div>
+            <div class="skeleton h-14 w-full"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-slate-200/60 dark:border-slate-800/60">
+      <div class="mx-auto container-max px-4 py-8 text-sm text-slate-600 dark:text-slate-300 flex flex-wrap items-center justify-between gap-3">
+        <span>© <span id="year"></span> CyberSafe Hub</span>
+        <a href="./checklist.html" class="text-primary hover:underline">Download safety checklist</a>
+      </div>
+    </footer>
+
+    <script src="./js/i18n/translations.js"></script>
+    <script src="./js/i18n.js"></script>
+    <script src="./js/api.js"></script>
+    <script src="./js/main.js"></script>
+    <script src="./js/page.js"></script>
+    <script src="./js/auth.js"></script>
+
+    <script>
+      document.getElementById('year').textContent = String(new Date().getFullYear());
+
+      async function loadHome() {
+        const lang = window.CSH_I18N.getLang();
+        const q = `?lang=${encodeURIComponent(lang)}`;
+
+        try {
+          const [{ stats }, { scam }, { tip }, { alerts }] = await Promise.all([
+            API.dashboardStats(),
+            API.featuredScam(q),
+            API.todayTip(q),
+            API.alerts(q)
+          ]);
+
+          document.getElementById('statReports').textContent = stats.totalReports ?? 0;
+          document.getElementById('statPending').textContent = stats.pendingScamSuggestions ?? 0;
+          document.getElementById('statTrending').textContent =
+            stats.trendingFraudTypes?.[0]?.fraudType ? `${stats.trendingFraudTypes[0].fraudType} (${stats.trendingFraudTypes[0].count})` : '—';
+
+          const featuredWrap = document.getElementById('featuredWrap');
+          if (!scam) {
+            featuredWrap.innerHTML = '<div class="text-sm text-slate-600 dark:text-slate-300">No featured scam yet.</div>';
+          } else {
+            featuredWrap.innerHTML = `
+              <div class="text-sm font-semibold">${escapeHtml(scam.title)}</div>
+              <div class="mt-2 text-xs text-slate-500 dark:text-slate-300">Type: ${escapeHtml(scam.type)} • Platform: ${escapeHtml(scam.platform)}</div>
+              <div class="mt-3 text-sm text-slate-700 dark:text-slate-200 line-clamp-4">${escapeHtml(scam.exampleText)}</div>
+              <a class="mt-4 inline-flex items-center text-sm text-primary hover:underline" href="./scams.html">
+                See more examples <i class="fa-solid fa-arrow-right ml-2"></i>
+              </a>
+            `;
+          }
+
+          const tipWrap = document.getElementById('tipWrap');
+          tipWrap.innerHTML = tip
+            ? `<div class="text-sm text-slate-700 dark:text-slate-200">${escapeHtml(tip.text)}</div>`
+            : '<div class="text-sm text-slate-600 dark:text-slate-300">No tip available.</div>';
+
+          const alertsWrap = document.getElementById('alertsWrap');
+          alertsWrap.innerHTML = (alerts || []).length
+            ? alerts.map(renderAlert).join('')
+            : '<div class="text-sm text-slate-600 dark:text-slate-300">No alerts right now.</div>';
+        } catch (err) {
+          window.CSH_UI.toast(err.message || 'Failed to load home data', 'danger');
+        }
+      }
+
+      function severityPill(sev) {
+        if (sev === 'critical') return 'bg-red-600/10 text-red-700 dark:text-red-300 border-red-600/20';
+        if (sev === 'warning') return 'bg-amber-500/10 text-amber-800 dark:text-amber-200 border-amber-500/20';
+        return 'bg-sky-500/10 text-sky-800 dark:text-sky-200 border-sky-500/20';
+      }
+
+      function renderAlert(a) {
+        return `
+          <div class="rounded-2xl border border-slate-200/60 dark:border-slate-800/60 p-4">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="font-semibold">${escapeHtml(a.title)}</div>
+                <div class="mt-1 text-sm text-slate-700 dark:text-slate-200">${escapeHtml(a.message)}</div>
+              </div>
+              <span class="shrink-0 text-xs border rounded-full px-2 py-1 ${severityPill(a.severity)}">${escapeHtml(a.severity)}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      function escapeHtml(s) {
+        return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[c]));
+      }
+
+      document.addEventListener('csh:lang-changed', loadHome);
+      document.addEventListener('DOMContentLoaded', loadHome);
+    </script>
+  </body>
+</html>
+
